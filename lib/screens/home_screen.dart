@@ -45,7 +45,8 @@ class _HomeState extends State<Home> {
       "1","2","3","-",
       "0",".","=","+",
       "C", "⌫", "^", "(",
-      ")"
+      ")", "√", "sin", "cos", 
+      "tan", "log", "ln", "π"
     ];
     return buttons.map((text) {
       return Padding(

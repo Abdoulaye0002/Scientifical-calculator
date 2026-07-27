@@ -4,6 +4,9 @@ import "evaluator.dart";
 class CalculatorEngine {
   String display = "0";
 
+  List<String> fonctions = ["√", "sin", "cos", "tan", "log", "ln"];
+  List<String> constant = ["π"];
+
   void onButtonPressed(String value){
       if(value == 'C'){
         display = '0';
@@ -34,6 +37,21 @@ class CalculatorEngine {
           }else{
             display = '0';
           }
+        }
+      
+      else if(fonctions.contains(value)){
+        if(display == "0"){
+          display = "$value(";
+        }else {
+          (display += "$value(");
+        }}
+
+      else if(constant.contains(value)){
+        if(display == "0"){
+          display = "$value×";
+        }else {
+          (display += "$value×");
+        }
         }
       
       else{

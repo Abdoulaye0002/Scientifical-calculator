@@ -3,6 +3,7 @@ List<String> tokenize(String expression) {
     var currentToken = '';
 
     const operations = ['+', '-', '×', '÷', '^'];
+    const specialcaractere = ["√", "π"];
 
     for (final char in expression.split('')) {
       if (char == '(' || char == ')') {
@@ -16,7 +17,7 @@ List<String> tokenize(String expression) {
           tokens.add(currentToken);
           currentToken = '';
         }
-      } else if (operations.contains(char)) {
+      } else if (operations.contains(char) || specialcaractere.contains(char)) {
         if (currentToken.isNotEmpty) {
           tokens.add(currentToken);
           currentToken = '';
