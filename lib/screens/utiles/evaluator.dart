@@ -1,19 +1,20 @@
 import 'dart:math';
-// import 'parser.dart';
+import 'parser.dart';
 
-// void main(){
-//   Evaluator evaluator = Evaluator();
-//   String expression = "2×π + √16";
-//   var expr = evaluator.topostfix(tokenize(expression));
-//   var resulta = evaluator.evaluate(expr);
-//   print(expression);
-//   print(tokenize(expression));
-//   print(expr);
-//   print(resulta);
-// }
+void main(){
+  Evaluator evaluator = Evaluator();
+  String expression = "200!";
+
+  var expr = evaluator.topostfix(tokenize(expression));
+  var resulta = evaluator.evaluate(expr);
+  print(expression);
+  print(tokenize(expression));
+  print(expr);
+  print(resulta);
+}
 class Evaluator{
   Map<String, double> constant = {"π": pi};
-  List<String> fonctions = ["√", "sin", "cos", "tan", "log", "ln"];
+  List<String> fonctions = ["√", "sin", "cos", "tan", "log", "ln", "!"];
 
   int priorite(String op){
     if(op == "-" || op == "+") return 1;
@@ -30,6 +31,11 @@ class Evaluator{
 
     for(String token in tokens){
       if(double.tryParse(token) != null){
+        output.add(token);
+      }
+
+      else if(token == "!"){
+        if(output.isEmpty) throw Exception("Expression invalide");
         output.add(token);
       }
 
@@ -82,7 +88,19 @@ class Evaluator{
         double a = stack.removeLast();
 
         switch(token){
-          case 'sin':
+          case "!":
+            if (a < 0 || a != a.toInt()) {
+              throw Exception("Factorielle invalide");
+            }
+            final int n = a.toInt();
+            double fact = 1;
+            for (int i = 1; i <= n; i++) {
+              fact *= i;
+            }
+            stack.add(fact.toDouble());
+            break;
+
+          case 'sin': 
             stack.add(sin(a * pi / 180));
             break;
           

@@ -2,26 +2,42 @@ import "parser.dart";
 import "evaluator.dart";
 
 class CalculatorEngine {
+  bool isErreur = false;
   String display = "0";
-
+  String expressionprecedente = "";
   List<String> fonctions = ["√", "sin", "cos", "tan", "log", "ln"];
   List<String> constant = ["π"];
 
   void onButtonPressed(String value){
+    if(isErreur == true){
+      display = "0";
+    }
+
+    isErreur = false;
+
       if(value == 'C'){
         display = '0';
+        expressionprecedente = '';
       }
 
       else if(value == '='){
-        List<String> tokens = tokenize(display);
-        Evaluator evaluator = Evaluator();
-        List<String> postfix = evaluator.topostfix(tokens);
-        double result = evaluator.evaluate(postfix);
-        if(result % 1 == 0){
-          display = result.toInt().toString();
-        }else{
-          display = result.toString();
+        expressionprecedente = display;
+        try{
+          List<String> tokens = tokenize(display);
+          Evaluator evaluator = Evaluator();
+          List<String> postfix = evaluator.topostfix(tokens);
+          double result = evaluator.evaluate(postfix);
+          if(result % 1 == 0){
+              display = result.toInt().toString();
+            }else{
+              display = result.toString();
+            }
+        } catch(e){
+          display = e.toString();
+          isErreur = true;
+          return;
         }
+        
       }
       
       else if(value == '.'){
@@ -55,8 +71,11 @@ class CalculatorEngine {
         }
       
       else{
-          if(display == '0') display = value;
-          else{ display += value;}
+          if(display == '0') {
+            display = value;
+          } else{ 
+            display += value;
+            }
           }
     }
   }
